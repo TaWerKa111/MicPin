@@ -2,14 +2,18 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-mkdir -p build/MicPin.app/Contents/MacOS build/module-cache
-app="$PWD/build/MicPin.app"
-for arch in arm64 x86_64; do
-    xcrun swiftc -swift-version 6 -O -target "$arch-apple-macosx13.0" \
-        -module-cache-path "$PWD/build/module-cache" \
-        Sources/main.swift -o "build/MicPin-$arch"
-done
-xcrun lipo -create build/MicPin-arm64 build/MicPin-x86_64 -output "$app/Contents/MacOS/MicPin"
+mkdir -p build/module-cache
+staging="$(mktemp -d /tmp/micpin-build.XXXXXXXX)"
+trap 'rm -rf "$staging"' EXIT
+app="$staging/MicPin.app"
+mkdir -p "$app/Contents/MacOS"
+
+arch="$(uname -m)"
+xcrun swiftc -swift-version 6 -O -target "$arch-apple-macosx13.0" \
+    -module-cache-path "$PWD/build/module-cache" \
+    Sources/main.swift -o "$app/Contents/MacOS/MicPin"
 cp Info.plist "$app/Contents/Info.plist"
 codesign --force --sign - "$app"
-printf '%s\n' "$app"
+codesign --verify --strict "$app"
+ditto -c -k --norsrc --keepParent "$app" "build/MicPin-macOS-$arch.zip"
+printf '%s\n' "$PWD/build/MicPin-macOS-$arch.zip"
