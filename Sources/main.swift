@@ -57,14 +57,20 @@ final class MicPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let selectors = [kAudioHardwarePropertyDefaultInputDevice, kAudioHardwarePropertyDevices]
     private var listener: AudioObjectPropertyListenerBlock?
     private var subscribed: [AudioObjectPropertySelector] = []
+    private var inputs: [Input] = []
+    private var inputsChanged = true
+    private var updatePending = false
+    private var displayedEnabled: Bool?
     private var status = "Запуск…"
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         defaults.register(defaults: ["enabled": true])
         item.menu = menu
         menu.delegate = self
-        let callback: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
-            MainActor.assumeIsolated { self?.apply() }
+        let callback: AudioObjectPropertyListenerBlock = { [weak self] count, properties in
+            let changes = UnsafeBufferPointer(start: properties, count: Int(count))
+            let devicesChanged = changes.contains { $0.mSelector == kAudioHardwarePropertyDevices }
+            MainActor.assumeIsolated { self?.scheduleUpdate(devicesChanged: devicesChanged) }
         }
         listener = callback
         for selector in selectors {
@@ -84,20 +90,44 @@ final class MicPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    private func apply() {
-        let inputs = Input.available()
+    private func scheduleUpdate(devicesChanged: Bool) {
+        guard defaults.bool(forKey: "enabled") else { return }
+        if devicesChanged { inputsChanged = true }
+        guard !updatePending else { return }
+        updatePending = true
+        // События одной серии обрабатываем вместе, сохраняя запрос на обновление списка.
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.updatePending else { return }
+            self.apply()
+        }
+    }
+
+    private func apply(refreshMenu: Bool = false) {
+        updatePending = false
+        let enabled = defaults.bool(forKey: "enabled")
+        if displayedEnabled != enabled {
+            let symbol = enabled ? "mic" : "mic.slash"
+            item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "MicPin")
+            displayedEnabled = enabled
+        }
+        if refreshMenu || (enabled && inputsChanged) {
+            inputs = Input.available()
+            inputsChanged = inputs.isEmpty
+        }
+        guard enabled else {
+            status = "Фиксация на паузе"
+            item.button?.toolTip = status
+            return
+        }
         let uid = defaults.string(forKey: "inputUID")
         let selected = uid.flatMap { value in inputs.first { $0.uid == value } }
         var current = AudioObjectID(kAudioObjectUnknown)
         let hasCurrent = read(system, kAudioHardwarePropertyDefaultInputDevice, into: &current)
         let currentInput = inputs.first { $0.id == current }
-        let enabled = defaults.bool(forKey: "enabled")
         let target = uid == nil ? (inputs.first { $0.uid == "BuiltInMicrophoneDevice" }
                                   ?? inputs.first { $0.builtIn }) : selected
 
-        if !enabled {
-            status = "Фиксация на паузе"
-        } else if subscribed.count != selectors.count {
+        if subscribed.count != selectors.count {
             status = "Не удалось отслеживать аудиовход"
         } else if let target {
             if !hasCurrent || current != target.id {
@@ -105,6 +135,7 @@ final class MicPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 var next = target.id
                 let result = AudioObjectSetPropertyData(system, &property, 0, nil,
                                                         UInt32(MemoryLayout<AudioObjectID>.size), &next)
+                if result != noErr { inputsChanged = true }
                 status = result == noErr ? "Закреплён: \(target.name)" : "Ошибка CoreAudio: \(result)"
             } else {
                 status = "Закреплён: \(target.name)"
@@ -113,13 +144,12 @@ final class MicPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
             status = uid == nil ? "Встроенный микрофон недоступен" : "Выбранный микрофон недоступен"
         }
 
-        let symbol = enabled ? "mic" : "mic.slash"
-        item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "MicPin")
-        item.button?.toolTip = [status, currentInput.map { "Вход: \($0.name)" }].compactMap { $0 }.joined(separator: "\n")
+        let toolTip = [status, currentInput.map { "Вход: \($0.name)" }].compactMap { $0 }.joined(separator: "\n")
+        if item.button?.toolTip != toolTip { item.button?.toolTip = toolTip }
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        apply()
+        apply(refreshMenu: true)
         menu.removeAllItems()
         let heading = NSMenuItem(title: status, action: nil, keyEquivalent: "")
         heading.isEnabled = false
@@ -131,7 +161,7 @@ final class MicPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let uid = defaults.string(forKey: "inputUID")
         add("Встроенный микрофон (авто)", action: #selector(selectInput(_:))).state = uid == nil ? .on : .off
-        for input in Input.available() {
+        for input in inputs {
             let entry = add(input.name, action: #selector(selectInput(_:)))
             entry.representedObject = input.uid
             entry.state = uid == input.uid ? .on : .off
@@ -139,9 +169,10 @@ final class MicPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
         let service = SMAppService.mainApp
+        let loginStatus = service.status
         let login = add("Запускать при входе", action: #selector(toggleLogin))
-        login.state = service.status == .enabled ? .on : .off
-        if service.status == .requiresApproval {
+        login.state = loginStatus == .enabled ? .on : .off
+        if loginStatus == .requiresApproval {
             add("Разрешить автозапуск в настройках", action: #selector(openLoginSettings))
         }
         add("Выйти из MicPin", action: #selector(quit))
@@ -157,6 +188,7 @@ final class MicPin: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func toggleEnabled() {
         defaults.set(!defaults.bool(forKey: "enabled"), forKey: "enabled")
+        inputsChanged = true
         apply()
     }
 

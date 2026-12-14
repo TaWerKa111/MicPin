@@ -18,9 +18,9 @@ esac
 [[ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" == 1 ]] ||
     fail "Для Intel Mac собери MicPin из исходников по инструкции в README."
 
-version=v0.1.0
+version=v0.1.1
 asset=MicPin-macOS-arm64.zip
-checksum=d4bdfaf1f780f9bb755cda5f8d8efaedfbb2fd86c541a46a8bcb87646abeffc3
+checksum=4864726b34e7000d097d058ea74402004c26cc0333c9d61edc68371f2a76cf4e
 install_dir="${MICPIN_INSTALL_DIR:-$HOME/Applications}"
 if [[ -z "${MICPIN_INSTALL_DIR:-}" && -d /Applications/MicPin.app && ! -e "$install_dir/MicPin.app" ]]; then
     install_dir=/Applications
