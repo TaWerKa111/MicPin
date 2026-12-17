@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MicPin — Keep your macOS microphone pinned when AirPods connect</title>
+  <meta name="description" content="Free, open-source Swift menu bar utility for macOS that stops AirPods from hijacking your default input microphone and dropping audio into Bluetooth HFP mode." />
+  <link rel="canonical" href="https://tawerka111.github.io/MicPin/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MicPin — Stop macOS from switching your mic to AirPods" />
+  <meta property="og:description" content="Event-driven CoreAudio menu bar utility for macOS. Keep your USB/XLR or MacBook mic pinned while listening through AirPods in full stereo." />
+  <meta property="og:url" content="https://tawerka111.github.io/MicPin/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/TaWerKa111/MicPin/main/assets/demo.gif" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MicPin — Pin your macOS microphone when AirPods connect" />
+  <meta name="twitter:description" content="Tiny native Swift menu bar app. Zero polling, zero audio recording, MIT licensed." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/TaWerKa111/MicPin/main/assets/demo.gif" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MicPin",
+    "operatingSystem": "macOS 13+",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://tawerka111.github.io/MicPin/",
+    "downloadUrl": "https://github.com/TaWerKa111/MicPin/releases/latest",
+    "softwareVersion": "0.1.1",
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+  <style>
+    :root { --bg:#0b0f17; --card:#161b22; --border:rgba(240,246,252,.12); --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --green:#3fb950; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:860px; margin:0 auto; padding:48px 20px 64px; }
+    .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--green); background:rgba(63,185,80,.14); border:1px solid rgba(63,185,80,.35); padding:3px 10px; border-radius:999px; margin-bottom:14px; }
+    h1 { font-size:clamp(30px,5vw,44px); line-height:1.15; margin:0 0 14px; letter-spacing:-.02em; }
+    .lead { font-size:18px; color:var(--muted); margin:0 0 26px; max-width:680px; }
+    .cta { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:32px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:9px; font-weight:600; text-decoration:none; font-size:14px; }
+    .btn-primary { background:var(--accent); color:#0b0f17; }
+    .btn-secondary { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .demo { width:100%; border-radius:14px; border:1px solid var(--border); display:block; margin-bottom:32px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:32px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+    .card h3 { margin:0 0 6px; font-size:15px; }
+    .card p { margin:0; color:var(--muted); font-size:13.5px; }
+    pre { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:13px; color:#c9d1d9; }
+    footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">macOS 13+ • Native Swift • MIT License</span>
+    <h1>Stop macOS from switching your mic to AirPods.</h1>
+    <p class="lead">MicPin is a tiny menu bar utility that listens to CoreAudio events and keeps your preferred input microphone pinned whenever AirPods connect — preserving full stereo playback.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/TaWerKa111/MicPin/releases/latest">Download Latest Release</a>
+      <a class="btn btn-secondary" href="https://github.com/TaWerKa111/MicPin">View on GitHub</a>
+    </div>
+    <img class="demo" src="https://raw.githubusercontent.com/TaWerKa111/MicPin/main/assets/demo.gif" alt="MicPin macOS demo showing pinned microphone restored when AirPods connect" />
+    <section class="grid">
+      <div class="card"><h3>Event-driven CoreAudio</h3><p>Zero polling and near-zero CPU. Reacts in milliseconds when AirPods connect.</p></div>
+      <div class="card"><h3>Full Stereo Quality</h3><p>Prevents macOS from dropping AirPods output into low-bitrate Bluetooth HFP mode.</p></div>
+      <div class="card"><h3>Zero Audio Recording</h3><p>Never captures audio or changes volume. Only restores your pinned default input.</p></div>
+    </section>
+    <h2>Install in one command (Apple Silicon)</h2>
+    <pre><code>installer="$(mktemp -t micpin-install)"
+curl -fL https://raw.githubusercontent.com/TaWerKa111/MicPin/main/install.sh -o "$installer" &amp;&amp; bash "$installer"
+rm -f "$installer"</code></pre>
+    <footer>
+      <span>Open-source under MIT License.</span>
+      <span><a href="https://github.com/TaWerKa111/MicPin">GitHub</a> · <a href="https://github.com/TaWerKa111/MicPin/releases">Releases</a> · <a href="https://github.com/TaWerKa111">More projects</a></span>
+    </footer>
+  </main>
+</body>
+</html>
