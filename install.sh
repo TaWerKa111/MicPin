@@ -13,14 +13,14 @@ case "${1:-}" in
     *) fail "Использование: bash install.sh [--no-launch]" ;;
 esac
 [[ $# -le 1 ]] || fail "Использование: bash install.sh [--no-launch]"
-[[ "$(uname -s)" == Darwin ]] || fail "MicPin работает только на macOS."
+[[ "$(uname -s)" == Darwin ]] || fail "SteadyMic работает только на macOS."
 [[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 13 ]] || fail "Нужна macOS 13 или новее."
 [[ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" == 1 ]] ||
-    fail "Для Intel Mac собери MicPin из исходников по инструкции в README."
+    fail "Для Intel Mac собери SteadyMic из исходников по инструкции в README."
 
-version=v0.1.1
+version=v0.1.2
 asset=MicPin-macOS-arm64.zip
-checksum=4864726b34e7000d097d058ea74402004c26cc0333c9d61edc68371f2a76cf4e
+checksum=06e0ebbd1ecda2ca3ff222dd08393f279f9873942bd20c96facb480609ed8c1e
 install_dir="${MICPIN_INSTALL_DIR:-$HOME/Applications}"
 if [[ -z "${MICPIN_INSTALL_DIR:-}" && -d /Applications/MicPin.app && ! -e "$install_dir/MicPin.app" ]]; then
     install_dir=/Applications
@@ -40,9 +40,9 @@ codesign --verify --strict "$source_app"
 if [[ -e "$app" || -L "$app" ]]; then
     if [[ -L "$app" ]] || ! codesign --verify --strict "$app" ||
         ! cmp -s "$source_app/Contents/MacOS/MicPin" "$app/Contents/MacOS/MicPin"; then
-        fail "В $app уже есть другая сборка. Выйди из MicPin, перенеси старую копию в Корзину и повтори установку."
+        fail "В $app уже есть другая сборка. Выйди из SteadyMic, перенеси старую копию в Корзину и повтори установку."
     fi
-    printf 'MicPin %s уже установлен.\n' "$version"
+    printf 'SteadyMic %s уже установлен.\n' "$version"
 else
     mkdir -p "$install_dir"
     # Готовим пакет рядом с местом установки, чтобы перенести его одним переименованием.
@@ -51,9 +51,9 @@ else
     ditto --norsrc --noextattr "$source_app" "$pending/MicPin.app"
     codesign --verify --strict "$pending/MicPin.app"
     mv -n "$pending/MicPin.app" "$app"
-    [[ ! -e "$pending/MicPin.app" ]] || fail "Во время установки в $app появилась другая копия MicPin."
+    [[ ! -e "$pending/MicPin.app" ]] || fail "Во время установки в $app появилась другая копия SteadyMic."
     codesign --verify --strict "$app"
-    printf 'MicPin установлен в %s\n' "$app"
+    printf 'SteadyMic установлен в %s\n' "$app"
 fi
 
 if "$launch"; then
