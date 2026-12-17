@@ -9,6 +9,8 @@
 
 [Русская версия ↓](#русская-версия)
 
+![MicPin demo](./assets/demo.gif)
+
 ## Why
 
 Whenever AirPods connect to macOS, the system automatically switches the default audio input to the AirPods microphone, dropping Bluetooth playback into low-bitrate HFP ("telephone") mode and bypassing your desk or MacBook mic.
