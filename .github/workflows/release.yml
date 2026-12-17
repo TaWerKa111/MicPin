@@ -1,4 +1,4 @@
-name: Release MicPin
+name: Release SteadyMic
 
 on:
   push:
@@ -36,5 +36,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/MicPin-macOS-arm64.zip build/SHA256SUMS.txt --clobber
           else
-            gh release create "$TAG" build/MicPin-macOS-arm64.zip build/SHA256SUMS.txt               --title "MicPin $TAG"               --generate-notes
+            gh release create "$TAG" build/MicPin-macOS-arm64.zip build/SHA256SUMS.txt \
+              --title "SteadyMic $TAG" \
+              --generate-notes
           fi
