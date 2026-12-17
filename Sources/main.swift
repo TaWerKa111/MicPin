@@ -103,8 +103,8 @@ private enum UI {
     static let login = text("Запускать при входе", "Launch at Login")
     static let settings = text("Разрешить автозапуск в настройках", "Allow launch at login in Settings")
     static let loginError = text("Не удалось изменить автозапуск", "Could not change launch at login")
-    static let quit = text("Выйти из MicPin", "Quit MicPin")
-    static let accessibility = text("MicPin — фиксация микрофона", "MicPin — microphone pinning")
+    static let quit = text("Выйти из SteadyMic", "Quit SteadyMic")
+    static let accessibility = text("SteadyMic — фиксация микрофона", "SteadyMic — microphone pinning")
 
     static func pinned(_ name: String, fallback: Bool) -> String {
         if fallback {

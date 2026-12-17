@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key><string>io.github.tawerka111.micpin</string>
-    <key>CFBundleName</key><string>MicPin</string>
+    <key>CFBundleName</key><string>SteadyMic</string>
     <key>CFBundleExecutable</key><string>MicPin</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>0.1.1</string>

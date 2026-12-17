@@ -1,4 +1,4 @@
-# MicPin
+# SteadyMic
 
 [![Release](https://img.shields.io/github/v/release/TaWerKa111/MicPin?style=flat-square)](https://github.com/TaWerKa111/MicPin/releases/latest)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?style=flat-square&logo=apple)](https://github.com/TaWerKa111/MicPin)
@@ -9,13 +9,13 @@
 
 [Русская версия ↓](#русская-версия)
 
-![MicPin demo](./assets/demo.gif)
+![SteadyMic demo](./assets/demo.gif)
 
 ## Why
 
 Whenever AirPods connect to macOS, the system automatically switches the default audio input to the AirPods microphone, dropping Bluetooth playback into low-bitrate HFP ("telephone") mode and bypassing your desk or MacBook mic.
 
-**MicPin** sits quietly in the macOS menu bar, listens to CoreAudio device events, and immediately restores your pinned input microphone — while keeping AirPods as your audio output.
+**SteadyMic** sits quietly in the macOS menu bar, listens to CoreAudio device events, and immediately restores your pinned input microphone — while keeping AirPods as your audio output.
 
 - **Zero audio recording** — never accesses or captures microphone audio
 - **Zero polling** — purely event-driven via CoreAudio property listeners
@@ -51,15 +51,15 @@ Run `./Tests/run.sh` to test the pinning rules without audio hardware.
 1. Click the **microphone icon** in the macOS menu bar.
 2. Select the input you want to pin (e.g., your USB/XLR mic or **Built-in Microphone (auto)**).
 3. Keep AirPods selected as your **Output** device — macOS will no longer hijack your input when AirPods connect.
-4. Enable **Launch at Login** from the same menu if you want MicPin running automatically.
+4. Enable **Launch at Login** from the same menu if you want SteadyMic running automatically.
 
-MicPin uses Russian when Russian is the first preferred language in macOS and English otherwise.
+SteadyMic uses Russian when Russian is the first preferred language in macOS and English otherwise.
 
-- At launch, on selection or resume, and when devices or the default input change, MicPin checks the input immediately and again after 0.25, 0.75, and 2 seconds. It verifies each change by reading the default input back.
-- If your pinned mic disconnects, MicPin uses the built-in mic if available. The missing mic stays checked in the menu and MicPin switches back automatically when it reconnects.
-- If another app keeps switching inputs, MicPin allows up to eight restore attempts in 10 seconds. If another attempt is needed, it pauses for 30 seconds, then resumes automatically. Select an input or click **Resume pinning** to resume sooner.
+- At launch, on selection or resume, and when devices or the default input change, SteadyMic checks the input immediately and again after 0.25, 0.75, and 2 seconds. It verifies each change by reading the default input back.
+- If your pinned mic disconnects, SteadyMic uses the built-in mic if available. The missing mic stays checked in the menu and SteadyMic switches back automatically when it reconnects.
+- If another app keeps switching inputs, SteadyMic allows up to eight restore attempts in 10 seconds. If another attempt is needed, it pauses for 30 seconds, then resumes automatically. Select an input or click **Resume pinning** to resume sooner.
 
-*Note: MicPin manages the macOS system default input. If a calling app (Zoom, Meet, Discord, etc.) explicitly hardcodes AirPods inside its own settings, set it to "System Default" or your preferred mic.*
+*Note: SteadyMic manages the macOS system default input. If a calling app (Zoom, Meet, Discord, etc.) explicitly hardcodes AirPods inside its own settings, set it to "System Default" or your preferred mic.*
 
 Inspired by [NoMicSwitch](https://github.com/marks-zyz/NoMicSwitch).
 
@@ -67,7 +67,7 @@ Inspired by [NoMicSwitch](https://github.com/marks-zyz/NoMicSwitch).
 
 ## Русская версия
 
-MicPin закрепляет системный микрофон macOS. Когда подключаются AirPods и macOS переключает аудиовход, приложение возвращает выбранный микрофон. Звук по-прежнему можно слушать через AirPods.
+SteadyMic закрепляет системный микрофон macOS. Когда подключаются AirPods и macOS переключает аудиовход, приложение возвращает выбранный микрофон. Звук по-прежнему можно слушать через AirPods.
 
 ## Установка
 
@@ -104,18 +104,18 @@ open "build/MicPin-macOS-$(uname -m).zip"
 2. Нажми на название нужного входа, например **fifine Microphone**. Для микрофона MacBook выбери **Встроенный микрофон (авто)**.
 3. Если фиксация на паузе, нажми **Возобновить фиксацию**. В верхней строчке меню появится **«Закреплён: …»** с названием микрофона.
 
-Если входа нет в списке, проверь, видит ли его macOS в **Системные настройки → Звук → Вход**, затем открой меню MicPin снова. Чтобы AirPods продолжали играть звук, выбери их в разделе **Звук → Выход**.
+Если входа нет в списке, проверь, видит ли его macOS в **Системные настройки → Звук → Вход**, затем открой меню SteadyMic снова. Чтобы AirPods продолжали играть звук, выбери их в разделе **Звук → Выход**.
 
-Чтобы MicPin открывался после входа в macOS, включи **Запускать при входе** в том же меню.
+Чтобы SteadyMic открывался после входа в macOS, включи **Запускать при входе** в том же меню.
 
 ## Как это работает
 
-Если русский стоит первым в списке предпочитаемых языков macOS, интерфейс MicPin будет на русском языке. В остальных случаях — на английском.
+Если русский стоит первым в списке предпочитаемых языков macOS, интерфейс SteadyMic будет на русском языке. В остальных случаях — на английском.
 
-- При запуске, выборе микрофона, возобновлении фиксации и получении событий CoreAudio о смене входа или списка устройств MicPin проверяет вход сразу и ещё через 0,25, 0,75 и 2 секунды. После каждого переключения MicPin проверяет, какой вход выбрала система.
-- Если выбранный микрофон отключён, MicPin временно закрепит встроенный микрофон, если он доступен. Отключённый микрофон останется отмеченным в меню. При повторном подключении MicPin автоматически вернёт его.
-- Если другая программа постоянно меняет вход, MicPin делает до восьми попыток вернуть микрофон за 10 секунд. Если нужна ещё одна попытка, фиксация приостанавливается на 30 секунд и затем возобновляется автоматически. Чтобы продолжить раньше, выбери микрофон или нажми **Возобновить фиксацию**.
+- При запуске, выборе микрофона, возобновлении фиксации и получении событий CoreAudio о смене входа или списка устройств SteadyMic проверяет вход сразу и ещё через 0,25, 0,75 и 2 секунды. После каждого переключения SteadyMic проверяет, какой вход выбрала система.
+- Если выбранный микрофон отключён, SteadyMic временно закрепит встроенный микрофон, если он доступен. Отключённый микрофон останется отмеченным в меню. При повторном подключении SteadyMic автоматически вернёт его.
+- Если другая программа постоянно меняет вход, SteadyMic делает до восьми попыток вернуть микрофон за 10 секунд. Если нужна ещё одна попытка, фиксация приостанавливается на 30 секунд и затем возобновляется автоматически. Чтобы продолжить раньше, выбери микрофон или нажми **Возобновить фиксацию**.
 
 Приложение управляет только системным входом. Если внутри приложения для звонков явно выбраны AirPods, укажи там системный вход или нужный микрофон.
 
-MicPin не записывает звук и не меняет громкость или устройство вывода. Идея реактивного переключения вдохновлена [NoMicSwitch](https://github.com/marks-zyz/NoMicSwitch).
+SteadyMic не записывает звук и не меняет громкость или устройство вывода. Идея реактивного переключения вдохновлена [NoMicSwitch](https://github.com/marks-zyz/NoMicSwitch).
