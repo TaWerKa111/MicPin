@@ -44,12 +44,20 @@ cd MicPin
 open "build/MicPin-macOS-$(uname -m).zip"
 ```
 
+Run `./Tests/run.sh` to test the pinning rules without audio hardware.
+
 ## Usage
 
 1. Click the **microphone icon** in the macOS menu bar.
 2. Select the input you want to pin (e.g., your USB/XLR mic or **Built-in Microphone (auto)**).
 3. Keep AirPods selected as your **Output** device — macOS will no longer hijack your input when AirPods connect.
 4. Enable **Launch at Login** from the same menu if you want MicPin running automatically.
+
+MicPin uses Russian when Russian is the first preferred language in macOS and English otherwise.
+
+- At launch, on selection or resume, and when devices or the default input change, MicPin checks the input immediately and again after 0.25, 0.75, and 2 seconds. It verifies each change by reading the default input back.
+- If your pinned mic disconnects, MicPin uses the built-in mic if available. The missing mic stays checked in the menu and MicPin switches back automatically when it reconnects.
+- If another app keeps switching inputs, MicPin allows up to eight restore attempts in 10 seconds. If another attempt is needed, it pauses for 30 seconds, then resumes automatically. Select an input or click **Resume pinning** to resume sooner.
 
 *Note: MicPin manages the macOS system default input. If a calling app (Zoom, Meet, Discord, etc.) explicitly hardcodes AirPods inside its own settings, set it to "System Default" or your preferred mic.*
 
@@ -88,6 +96,8 @@ open "build/MicPin-macOS-$(uname -m).zip"
 
 Перенеси распакованный `MicPin.app` в «Программы» и открой его.
 
+Команда `./Tests/run.sh` проверяет логику фиксации без аудиоустройств.
+
 ## Как выбрать микрофон
 
 1. Подключи нужный микрофон и нажми **значок микрофона в верхней строке меню macOS**.
@@ -100,6 +110,12 @@ open "build/MicPin-macOS-$(uname -m).zip"
 
 ## Как это работает
 
-MicPin подписывается на события CoreAudio о смене системного входа и подключении устройств. Если выбранный микрофон отключён, macOS может использовать доступный вход. При повторном подключении MicPin вернёт выбранный микрофон. Приложение управляет только системным входом. Если внутри приложения для звонков явно выбраны AirPods, укажи там системный вход или нужный микрофон.
+Если русский стоит первым в списке предпочитаемых языков macOS, интерфейс MicPin будет на русском языке. В остальных случаях — на английском.
+
+- При запуске, выборе микрофона, возобновлении фиксации и получении событий CoreAudio о смене входа или списка устройств MicPin проверяет вход сразу и ещё через 0,25, 0,75 и 2 секунды. После каждого переключения MicPin проверяет, какой вход выбрала система.
+- Если выбранный микрофон отключён, MicPin временно закрепит встроенный микрофон, если он доступен. Отключённый микрофон останется отмеченным в меню. При повторном подключении MicPin автоматически вернёт его.
+- Если другая программа постоянно меняет вход, MicPin делает до восьми попыток вернуть микрофон за 10 секунд. Если нужна ещё одна попытка, фиксация приостанавливается на 30 секунд и затем возобновляется автоматически. Чтобы продолжить раньше, выбери микрофон или нажми **Возобновить фиксацию**.
+
+Приложение управляет только системным входом. Если внутри приложения для звонков явно выбраны AirPods, укажи там системный вход или нужный микрофон.
 
 MicPin не записывает звук и не меняет громкость или устройство вывода. Идея реактивного переключения вдохновлена [NoMicSwitch](https://github.com/marks-zyz/NoMicSwitch).
