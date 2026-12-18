@@ -27,7 +27,13 @@ Whenever AirPods connect to macOS, the system automatically switches the default
 
 ## Install
 
-On Apple Silicon Macs (macOS 13+):
+On Apple Silicon with macOS 13 or later, install with Homebrew.
+
+```sh
+brew install --cask dadg-tech/tap/micpin
+```
+
+You can also use the install script.
 
 ```sh
 installer="$(mktemp -t micpin-install)"
@@ -75,7 +81,13 @@ SteadyMic закрепляет системный микрофон macOS. Ког
 
 ## Установка
 
-На Mac с Apple Silicon и macOS 13 или новее открой «Терминал» и выполни:
+На Mac с Apple Silicon и macOS 13 или новее установи приложение через Homebrew.
+
+```sh
+brew install --cask dadg-tech/tap/micpin
+```
+
+Можно также воспользоваться скриптом установки.
 
 ```sh
 installer="$(mktemp -t micpin-install)"
@@ -125,6 +137,17 @@ open "build/MicPin-macOS-$(uname -m).zip"
 SteadyMic не записывает звук и не меняет громкость или устройство вывода. Идея реактивного переключения вдохновлена [NoMicSwitch](https://github.com/marks-zyz/NoMicSwitch).
 
 ---
+
+## More from DADG Labs
+
+- [LocalLLMBar](https://github.com/dadg-tech/LocalLLMBar) — Monitor and unload local LLMs on Apple Silicon
+- [handy-ru-mlx](https://github.com/dadg-tech/handy-ru-mlx) — Local Russian dictation on Apple Silicon
+- [local-kb](https://github.com/dadg-tech/local-kb) — Local knowledge base for coding agents
+- [sync-harnesses](https://github.com/dadg-tech/sync-harnesses) — Sync coding-agent rules and MCP configs
+- [Check-in MCP](https://github.com/dadg-tech/checkin-mcp) — Read-only MCP access to your Check-in garage
+- [Корзина](https://github.com/dadg-tech/vkusvill-codex-marketplace) — Grocery lists and shopping comparisons in Codex
+
+[All DADG Labs projects](https://dadg-tech.github.io)
 
 ## Support
 
