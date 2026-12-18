@@ -4,6 +4,10 @@
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?style=flat-square&logo=apple)](https://github.com/TaWerKa111/MicPin)
 [![Swift](https://img.shields.io/badge/Swift-CoreAudio-F05138?style=flat-square&logo=swift&logoColor=white)](https://github.com/TaWerKa111/MicPin)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![Discussions](https://img.shields.io/badge/GitHub-Discussions-9cff48?style=flat-square&logo=github&logoColor=black)](https://github.com/TaWerKa111/MicPin/discussions)
+[![Support via Tribute](https://img.shields.io/badge/Support-Tribute-22b8ff?style=flat-square&logo=telegram&logoColor=white)](https://web.tribute.tg/d/WNc)
+
+> **Free, native & open-source — install it once and forget Bluetooth mic drops forever!** Feedback and ideas are welcome in [Discussions](https://github.com/TaWerKa111/MicPin/discussions).
 
 **Keep your preferred macOS input microphone pinned when AirPods connect** — listen through AirPods in full stereo quality without macOS switching your input to Bluetooth HFP.
 
@@ -119,3 +123,11 @@ open "build/MicPin-macOS-$(uname -m).zip"
 Приложение управляет только системным входом. Если внутри приложения для звонков явно выбраны AirPods, укажи там системный вход или нужный микрофон.
 
 SteadyMic не записывает звук и не меняет громкость или устройство вывода. Идея реактивного переключения вдохновлена [NoMicSwitch](https://github.com/marks-zyz/NoMicSwitch).
+
+---
+
+## Support
+
+**MicPin (SteadyMic)** is free and open-source — please use it, share it with anyone tired of AirPods stealing their mic, and star the repo if it helps.
+
+If it saved your calls and studio audio, you can buy me a coffee via **[Tribute](https://web.tribute.tg/d/WNc)** ([open in Telegram](https://t.me/tribute/app?startapp=dWNc)) ☕
